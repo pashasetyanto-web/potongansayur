@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<title>VeggieLab — Teknik Potongan Sayuran</title>
+<style>
+:root{
+ --ink:#34443f;--muted:#718078;--cream:#fbfaf6;--paper:#fffefa;
+ --sage:#dce9df;--sage2:#b8d0bd;--green:#527963;--mint:#edf4ee;
+ --peach:#f8e4d8;--yellow:#f6edcc;--lav:#eae6f4;--line:#e8e9e1;
+ --shadow:0 12px 35px rgba(55,75,63,.08);--radius:22px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.5px;font-size:1.15rem}
+.logo{width:39px;height:39px;border-radius:13px;background:var(--sage);display:grid;place-items:center;font-size:22px}
+.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks a{font-size:.88rem;color:var(--muted);padding:8px 11px;border-radius:12px}.navlinks a:hover{background:var(--mint);color:var(--green)}
+.wrap{max-width:1120px;margin:auto;padding:30px 22px 70px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:34px 0 25px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--mint);color:var(--green);font-weight:800;font-size:.78rem;padding:7px 12px;border-radius:99px;letter-spacing:.4px}
+h1{font-size:clamp(2.25rem,5vw,4.15rem);line-height:1.07;letter-spacing:-2px;margin:17px 0 15px}
+h1 span{color:var(--green)}.lead{color:var(--muted);font-size:1.06rem;max-width:590px}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:850;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px)}.primary{background:var(--green);color:white;box-shadow:0 7px 18px #52796330}.secondary{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.hero-art{background:linear-gradient(145deg,#eaf2e9,#f8eee3);border-radius:32px;min-height:300px;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8; width:180px;height:180px;top:-60px;right:-40px}
+.hero-art:after{width:120px;height:120px;top:auto;right:auto;bottom:-45px;left:-25px}
+.hero-art svg{width:min(100%,420px);height:auto;position:relative;z-index:1}
+.progress-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);padding:14px 17px;border-radius:18px;box-shadow:var(--shadow);margin:15px 0 30px}
+.progress-track{height:9px;background:#edf0e9;border-radius:99px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9bbda3,#527963);border-radius:99px;transition:.35s}
+.progress-label{font-size:.82rem;color:var(--muted);white-space:nowrap;font-weight:750}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:38px 0 17px}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);font-weight:900}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.8px;line-height:1.2;margin:5px 0}
+.sub{color:var(--muted);margin:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.learning-map{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stage{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:14px 11px;text-align:left;min-height:125px;transition:.2s}
+.stage:hover,.stage.active{border-color:var(--sage2);background:var(--mint);transform:translateY(-2px)}
+.stage .num{width:28px;height:28px;border-radius:10px;background:var(--sage);display:grid;place-items:center;color:var(--green);font-weight:900;font-size:.8rem}
+.stage strong{display:block;margin:10px 0 3px;font-size:.88rem}.stage small{color:var(--muted);font-size:.73rem;line-height:1.35;display:block}
+.stage-content{margin-top:13px;min-height:160px}.stage-content h3{margin:0 0 7px}.stage-content p{color:var(--muted);margin:0 0 12px}
+.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prompt{background:#faf6ed;border-radius:16px;padding:14px}.prompt:nth-child(2){background:#f0f4ed}.prompt:nth-child(3){background:#f1eef7}
+.prompt b{display:block;margin-bottom:5px}.prompt span{color:var(--muted);font-size:.9rem}
+.material-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.cut-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;box-shadow:0 6px 22px #394b3e08}
+.cut-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cut-visual{height:145px;display:grid;place-items:center;background:var(--mint);padding:10px}
+.cut-card:nth-child(3n+2) .cut-visual{background:#fbf0e8}.cut-card:nth-child(3n) .cut-visual{background:#f1eef7}
+.cut-visual svg{width:100%;height:125px}
+.cut-info{padding:16px}.cut-info h3{margin:0;font-size:1.05rem}.cut-info .alias{font-size:.8rem;color:var(--green);font-weight:800}
+.cut-info p{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
+.pill{display:inline-block;background:#f2f3ed;color:#69776e;border-radius:99px;padding:5px 9px;font-size:.72rem;font-weight:800}
+.detail-btn{background:none;border:0;color:var(--green);font-weight:900;padding:5px 0}
+.activity{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.question{font-weight:850;font-size:1.08rem;margin:0 0 14px}
+.choice-list{display:grid;gap:9px}
+.choice{border:1px solid var(--line);background:white;border-radius:13px;padding:11px 13px;text-align:left;color:var(--ink)}
+.choice:hover{border-color:var(--sage2);background:var(--mint)}.choice.selected{border-color:var(--green);background:var(--mint)}
+.feedback{padding:12px 14px;border-radius:13px;margin-top:12px;display:none;font-size:.9rem}.feedback.show{display:block}.feedback.good{background:#eaf4eb;color:#386246}.feedback.bad{background:#fbefe7;color:#87553c}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match-item{background:#f6f6f0;padding:13px;border-radius:13px}.match-item label{font-size:.82rem;font-weight:850;display:block;margin-bottom:7px}
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}.quiz-question:last-child{border:0}
+.quiz-question p{font-weight:850;margin:0 0 10px}.quiz-options{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-options button{border:1px solid var(--line);border-radius:11px;background:white;padding:8px 12px;color:var(--ink)}
+.quiz-options button.chosen{background:var(--mint);border-color:var(--green)}
+.summary-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.summary-item{background:#f7f7f1;padding:13px 15px;border-radius:14px}.summary-item b{display:block}.summary-item span{font-size:.88rem;color:var(--muted)}
+.reflection{width:100%;min-height:100px;border:1px solid var(--line);border-radius:14px;padding:13px;font:inherit;resize:vertical;background:white;color:var(--ink)}
+.footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 10px 5px}
+.modal{position:fixed;inset:0;background:#26352f88;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.modal.open{display:flex}.modal-box{max-width:540px;width:100%;background:var(--paper);border-radius:24px;padding:24px;max-height:85vh;overflow:auto;box-shadow:0 25px 80px #17231c55}
+.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.close{border:0;background:#f0f1eb;border-radius:10px;width:35px;height:35px;font-size:1.2rem}
+.safety{background:#fff6df;border:1px solid #f0e5c3;padding:14px 16px;border-radius:15px;color:#76633c;font-size:.88rem}
+@media(max-width:850px){.learning-map{grid-template-columns:repeat(3,1fr)}.material-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:240px}.activity{grid-template-columns:1fr}}
+@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.wrap{padding:20px 15px 50px}.hero{padding-top:20px}.learning-map{grid-template-columns:repeat(2,1fr)}.material-grid{grid-template-columns:1fr 1fr;gap:9px}.cut-info{padding:12px}.cut-visual{height:115px}.cut-visual svg{height:100px}.summary-list,.prompt-grid{grid-template-columns:1fr}.progress-card{flex-wrap:wrap}.progress-track{min-width:100%}.match-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="#beranda"><span class="logo">🥬</span> VeggieLab <span style="font-weight:600;color:var(--muted);font-size:.78rem">Belajar Kuliner</span></a>
+  <div class="navlinks"><a href="#alur">Alur belajar</a><a href="#materi">Materi</a><a href="#eksplorasi">Eksplorasi</a><a href="#evaluasi">Evaluasi</a></div>
+ </nav>
+</header>
+<main class="wrap" id="beranda">
+ <section class="hero">
+  <div>
+   <span class="eyebrow">✦ MEDIA PEMBELAJARAN INTERAKTIF • KELAS X</span>
+   <h1>Kenali bentuk,<br><span>temukan tekniknya!</span></h1>
+   <p class="lead">Yuk, jelajahi macam-macam teknik potongan sayuran. Amati, cari tahu cirinya, lalu temukan sendiri bagaimana setiap potongan memiliki bentuk dan kegunaan yang berbeda.</p>
+   <div class="hero-actions"><a class="btn primary" href="#alur">Mulai belajar <span>→</span></a><a class="btn secondary" href="#materi">Lihat materi</a></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustrasi sayuran dan potongannya">
+   <svg viewBox="0 0 440 300" role="img">
+    <ellipse cx="220" cy="252" rx="155" ry="20" fill="#c9d9c9"/>
+    <rect x="74" y="168" width="292" height="75" rx="26" fill="#fffefa" stroke="#d9e4d8" stroke-width="3"/>
+    <path d="M110 192 Q135 170 160 192 L151 224 Q127 236 110 215Z" fill="#e6a65d"/>
+    <path d="M119 183 Q132 166 146 182" fill="none" stroke="#84a77b" stroke-width="7" stroke-linecap="round"/>
+    <rect x="178" y="190" width="58" height="22" rx="8" fill="#edb6a2" transform="rotate(-13 178 190)"/>
+    <rect x="184" y="216" width="55" height="16" rx="7" fill="#f2c5ad" transform="rotate(8 184 216)"/>
+    <circle cx="283" cy="204" r="22" fill="#9dbd81"/><circle cx="283" cy="204" r="11" fill="#dce9a7"/>
+    <circle cx="329" cy="207" r="18" fill="#f1c66d"/><circle cx="329" cy="207" r="8" fill="#fff0bd"/>
+    <path d="M200 115 C153 65 183 25 222 58 C242 14 294 45 270 91 C312 82 324 126 281 142 C243 158 220 145 200 115Z" fill="#83a77c"/>
+    <path d="M220 123 Q226 83 260 57" stroke="#557f62" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M174 141 Q139 106 149 77 Q177 87 184 119Z" fill="#a8c69a"/>
+    <path d="M282 147 Q318 112 344 125 Q328 155 296 163Z" fill="#a8c69a"/>
+    <path d="M85 150 Q57 126 70 98 Q96 111 101 142Z" fill="#d6a3a0"/>
+    <path d="M354 151 Q371 125 397 136 Q383 160 359 165Z" fill="#e7b9a0"/>
+    <g fill="#fffefa" opacity=".9"><circle cx="108" cy="55" r="5"/><circle cx="350" cy="55" r="7"/><circle cx="320" cy="95" r="4"/></g>
+    <text x="220" y="280" text-anchor="middle" fill="#527963" font-size="12" font-weight="700">AMATI • EKSPLORASI • TEMUKAN</text>
+   </svg>
+  </div>
+ </section>
+ <div class="progress-card">
+  <span style="font-size:1.3rem">🌱</span><span class="progress-label" id="progressText">Perjalanan belajarmu: 0 dari 6 tahap</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressPercent">0%</span>
+ </div>
+
+ <section id="alur">
+  <div class="section-head"><div><div class="kicker">Perjalanan belajar</div><h2>Temukan pengetahuanmu sendiri</h2><p class="sub">Ikuti enam tahap berikut secara berurutan.</p></div></div>
+  <div class="learning-map" id="stageMap">
+   <button class="stage active" data-stage="0"><span class="num">1</span><strong>Stimulation</strong><small>Amati gambar dan fenomena</small></button>
+   <button class="stage" data-stage="1"><span class="num">2</span><strong>Problem Statement</strong><small>Rumuskan pertanyaan</small></button>
+   <button class="stage" data-stage="2"><span class="num">3</span><strong>Data Collection</strong><small>Kumpulkan informasi</small></button>
+   <button class="stage" data-stage="3"><span class="num">4</span><strong>Data Processing</strong><small>Kelompokkan temuan</small></button>
+   <button class="stage" data-stage="4"><span class="num">5</span><strong>Verification</strong><small>Periksa pemahaman</small></button>
+   <button class="stage" data-stage="5"><span class="num">6</span><strong>Generalization</strong><small>Tarik kesimpulan</small></button>
+  </div>
+  <div class="panel stage-content" id="stageContent" aria-live="polite"></div>
+ </section>
+
+ <section id="materi">
+  <div class="section-head"><div><div class="kicker">Data collection • bahan belajar</div><h2>Kenali macam-macam potongan</h2><p class="sub">Amati ilustrasi 2D, nama, ciri bentuk, dan contoh penggunaannya.</p></div></div>
+  <div class="material-grid" id="materialGrid"></div>
+  <div class="safety" style="margin-top:16px">🧤 <b>Ingat keselamatan kerja:</b> gunakan talenan yang stabil, pegang sayuran dengan posisi jari aman, gunakan pisau sesuai arahan guru, dan jaga area kerja tetap rapi. Praktikkan teknik menggunakan alat hanya dengan pengawasan guru.</div>
+ </section>
+
+ <section id="eksplorasi">
+  <div class="section-head"><div><div class="kicker">Data processing • aktivitas penemuan</div><h2>Coba kelompokkan potongannya!</h2><p class="sub">Pilih nama teknik yang sesuai dengan deskripsi bentuknya.</p></div></div>
+  <div class="activity">
+   <div class="panel">
+    <p class="question">Pasangkan deskripsi dengan teknik potongan yang tepat.</p>
+    <div class="match-grid" id="matchGrid"></div>
+    <button class="btn primary" style="margin-top:15px" id="checkMatch">Periksa jawaban</button>
+    <div class="feedback" id="matchFeedback" role="status"></div>
+   </div>
+   <div class="panel">
+    <div class="kicker">Pertanyaan pemantik</div>
+    <h3 style="margin:7px 0 10px">Mengapa bentuk potongan perlu diperhatikan?</h3>
+    <p class="sub">Pikirkan hubungan bentuk, ukuran, waktu pemasakan, dan tampilan hidangan.</p>
+    <div class="prompt-grid" style="grid-template-columns:1fr;margin-top:14px">
+     <div class="prompt"><b>Amati</b><span>Apakah potongan yang lebih kecil memiliki luas permukaan berbeda?</span></div>
+     <div class="prompt"><b>Bandingkan</b><span>Apakah semua bentuk cocok untuk setiap jenis hidangan?</span></div>
+     <div class="prompt"><b>Jelaskan</b><span>Bagaimana keseragaman potongan membantu proses memasak?</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="evaluasi">
+  <div class="section-head"><div><div class="kicker">Verification • evaluasi</div><h2>Periksa pemahamanmu</h2><p class="sub">Jawab pertanyaan berikut berdasarkan materi yang sudah kamu pelajari.</p></div></div>
+  <div class="panel">
+   <div id="quizArea"></div>
+   <button class="btn primary" id="submitQuiz">Lihat hasil evaluasi</button>
+   <div class="feedback" id="quizFeedback" role="status"></div>
+  </div>
+ </section>
+
+ <section id="kesimpulan">
+  <div class="section-head"><div><div class="kicker">Generalization • simpulan</div><h2>Saatnya menyimpulkan</h2><p class="sub">Tuliskan hal penting yang kamu temukan selama belajar.</p></div></div>
+  <div class="panel">
+   <p style="margin-top:0">Lengkapi refleksi singkat ini dengan bahasamu sendiri.</p>
+   <label for="reflection" style="font-weight:850;display:block;margin-bottom:8px">Menurut saya, teknik potongan sayuran penting karena…</label>
+   <textarea id="reflection" class="reflection" placeholder="Tuliskan kesimpulanmu di sini..."></textarea>
+   <button class="btn primary" id="saveReflection" style="margin-top:12px">Simpan kesimpulan</button>
+   <div class="feedback" id="reflectionFeedback" role="status"></div>
+   <div class="section-head" style="margin-top:25px"><div><h3 style="margin:0">Rangkuman materi</h3></div></div>
+   <div class="summary-list">
+    <div class="summary-item"><b>Julienne & Brunoise</b><span>Julienne berbentuk batang korek api; brunoise berbentuk dadu kecil.</span></div>
+    <div class="summary-item"><b>Batonnet & Macédoine</b><span>Batonnet berbentuk batang lebih tebal; macédoine berbentuk dadu.</span></div>
+    <div class="summary-item"><b>Chiffonade</b><span>Potongan berupa irisan tipis dari sayuran daun.</span></div>
+    <div class="summary-item"><b>Rondelle & Paysanne</b><span>Rondelle berbentuk irisan bulat; paysanne berupa irisan tipis dengan bentuk sederhana/geometris.</span></div>
+   </div>
+  </div>
+ </section>
+ <footer class="footer">VeggieLab • Media Pembelajaran Teknik Potongan Sayuran<br>Elemen Kecakapan Kerja Dasar | Untuk pembelajaran Kuliner Kelas X</footer>
+</main>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box"><div class="modal-top"><h2 id="modalTitle" style="margin:0"></h2><button class="close" id="closeModal" aria-label="Tutup">×</button></div><div id="modalBody"></div></div>
+</div>
+<script>
+const cuts=[
+ {name:"Julienne",alias:"Batang korek api",desc:"Potongan memanjang, tipis, dan menyerupai batang korek api.",use:"Cocok untuk tumisan, salad, atau hiasan hidangan.",shape:"batang tipis",color:"#efb27f",detail:"Julienne memiliki bentuk panjang dan ramping. Keseragaman ukuran membantu sayuran matang lebih merata."},
+ {name:"Batonnet",alias:"Batang tebal",desc:"Potongan berbentuk batang persegi panjang yang lebih tebal daripada julienne.",use:"Dapat digunakan untuk sayuran pendamping atau olahan yang membutuhkan potongan batang.",shape:"batang tebal",color:"#e7bd68",detail:"Batonnet memiliki ukuran lebih besar dan tebal dibandingkan julienne. Bentuknya menjadi dasar untuk beberapa potongan dadu."},
+ {name:"Brunoise",alias:"Dadu kecil",desc:"Potongan berbentuk kubus kecil dan relatif seragam.",use:"Sering digunakan untuk isian, saus, sup, atau garnish.",shape:"kubus kecil",color:"#9dbb7b",detail:"Brunoise merupakan potongan dadu berukuran kecil. Ukuran yang seragam membuat tampilannya rapi."},
+ {name:"Macédoine",alias:"Dadu sedang",desc:"Potongan berbentuk kubus dengan ukuran lebih besar daripada brunoise.",use:"Dapat digunakan pada salad, sup, atau campuran sayuran.",shape:"kubus sedang",color:"#e7a39b",detail:"Macédoine dikenal sebagai potongan dadu yang lebih besar daripada brunoise."},
+ {name:"Chiffonade",alias:"Irisan pita daun",desc:"Sayuran daun digulung kemudian diiris tipis sehingga menyerupai pita.",use:"Cocok untuk sayuran daun, garnish, atau pelengkap hidangan.",shape:"irisan pita",color:"#7da889",detail:"Teknik ini digunakan pada sayuran daun seperti bayam atau daun selada. Hasilnya berupa helaian tipis."},
+ {name:"Rondelle",alias:"Irisan bulat",desc:"Potongan melintang berbentuk bulat atau oval, umumnya pada sayuran silindris.",use:"Contohnya pada wortel atau mentimun untuk sup dan tumisan.",shape:"bulat",color:"#edb45f",detail:"Rondelle menghasilkan irisan berbentuk lingkaran. Ketebalan irisan dapat disesuaikan dengan kebutuhan hidangan."},
+ {name:"Paysanne",alias:"Irisan tipis sederhana",desc:"Potongan tipis dengan bentuk sederhana atau geometris, mengikuti bentuk sayuran.",use:"Dapat digunakan pada sup atau olahan sayuran.",shape:"tipis geometris",color:"#a5b9d4",detail:"Paysanne merupakan potongan tipis yang bentuknya dapat berupa persegi, segitiga, atau bentuk sederhana lain."}
+];
+function svgCut(type,color){
+ let shapes="";
+ if(type==="Julienne"||type==="Batonnet"){let n=type==="Julienne"?7:4;for(let i=0;i<n;i++)shapes+=`<rect x="${65+i*(type==="Julienne"?13:27)}" y="${type==="Julienne"?45:42}" width="${type==="Julienne"?8:17}" height="${type==="Julienne"?76:82}" rx="4" fill="${color}" transform="rotate(12 ${70+i*15} 80)"/>`;}
+ else if(type==="Brunoise"||type==="Macédoine"){let s=type==="Brunoise"?17:28;for(let y=0;y<3;y++)for(let x=0;x<4;x++)shapes+=`<rect x="${95+x*(s+5)}" y="${40+y*(s+5)}" width="${s}" height="${s}" rx="4" fill="${color}" stroke="#ffffff" stroke-width="2"/>`;}
+ else if(type==="Chiffonade"){for(let i=0;i<6;i++)shapes+=`<path d="M${90+i*25} 120 Q${55+i*25} 75 ${95+i*25} 35 Q${120+i*25} 75 ${90+i*25} 120Z" fill="${color}" stroke="#fff" stroke-width="2"/>`;}
+ else if(type==="Rondelle"){for(let i=0;i<4;i++)shapes+=`<ellipse cx="${105+i*54}" cy="83" rx="22" ry="35" fill="${color}" stroke="#fff" stroke-width="4"/><ellipse cx="${105+i*54}" cy="83" rx="8" ry="16" fill="#fff8"/>`;}
+ else {for(let i=0;i<5;i++)shapes+=`<path d="M${78+i*52} 48 L${112+i*52} 48 L${130+i*52} 105 L${95+i*52} 105Z" fill="${color}" stroke="#fff" stroke-width="3"/>`;}
+ return `<svg viewBox="0 0 360 160" role="img" aria-label="Ilustrasi 2D potongan ${type}"><ellipse cx="180" cy="139" rx="120" ry="8" fill="#718078" opacity=".12"/>${shapes}</svg>`;
+}
+const materialGrid=document.getElementById("materialGrid");
+materialGrid.innerHTML=cuts.map((c,i)=>`<article class="cut-card"><div class="cut-visual">${svgCut(c.name,c.color)}</div><div class="cut-info"><span class="alias">${c.alias}</span><h3>${c.name}</h3><p>${c.desc}</p><span class="pill">${c.shape}</span><br><button class="detail-btn" data-detail="${i}">Pelajari lebih lanjut →</button></div></article>`).join("");
+const modal=document.getElementById("detailModal");
+document.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>{const c=cuts[+b.dataset.detail];document.getElementById("modalTitle").textContent=c.name;document.getElementById("modalBody").innerHTML=`<div class="cut-visual" style="border-radius:16px;margin:15px 0">${svgCut(c.name,c.color)}</div><p><b>Ciri bentuk:</b> ${c.desc}</p><p><b>Contoh penggunaan:</b> ${c.use}</p><p>${c.detail}</p>`;modal.classList.add("open")}));
+document.getElementById("closeModal").onclick=()=>modal.classList.remove("open");
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+const stageCopy=[
+ {title:"1. Stimulation — Amati fenomena",body:"Perhatikan ilustrasi potongan sayuran pada bagian materi. Ada potongan yang berbentuk batang, kubus, bulat, dan helaian tipis. Walaupun berasal dari sayuran yang sama, hasil potongannya dapat terlihat berbeda.",task:"Apa perbedaan paling jelas yang kamu temukan dari bentuk-bentuk potongan tersebut?",button:"Saya sudah mengamati"},
+ {title:"2. Problem Statement — Rumuskan pertanyaan",body:"Setelah mengamati, pikirkan hal yang ingin kamu ketahui. Mengapa satu teknik menghasilkan bentuk batang, sedangkan teknik lain menghasilkan bentuk dadu? Apakah ukuran potongan memengaruhi tampilan dan proses pemasakan?",task:"Pertanyaan pemantik: bagaimana cara membedakan teknik potongan berdasarkan bentuk dan ukurannya?",button:"Saya memahami pertanyaannya"},
+ {title:"3. Data Collection — Kumpulkan informasi",body:"Telusuri kartu materi di bawah. Baca nama teknik, ciri bentuk, dan contoh penggunaannya. Buka tombol “Pelajari lebih lanjut” untuk memperoleh penjelasan tambahan.",task:"Catat atau ingat minimal tiga teknik potongan beserta ciri khasnya.",button:"Saya sudah mempelajari materi"},
+ {title:"4. Data Processing — Olah informasi",body:"Gunakan informasi yang sudah kamu kumpulkan untuk memasangkan deskripsi dengan nama teknik. Perhatikan kata kunci seperti batang tipis, kubus kecil, irisan bulat, dan helaian daun.",task:"Kerjakan aktivitas mencocokkan pada bagian “Coba kelompokkan potongannya!”.",button:"Saya siap mengelompokkan"},
+ {title:"5. Verification — Buktikan pemahaman",body:"Periksa kembali hasil pengelompokanmu, lalu kerjakan evaluasi. Jika jawaban belum tepat, baca lagi ciri-ciri teknik potongan pada kartu materi.",task:"Jawaban yang benar bukan sekadar hafalan nama, tetapi sesuai dengan karakteristik bentuknya.",button:"Saya siap mengerjakan evaluasi"},
+ {title:"6. Generalization — Tarik kesimpulan",body:"Dari kegiatan mengamati, mencari informasi, dan mengelompokkan, kamu dapat menemukan bahwa setiap teknik memiliki ciri bentuk dan penggunaan yang berbeda.",task:"Tuliskan kesimpulanmu pada bagian “Saatnya menyimpulkan”.",button:"Saya akan menulis kesimpulan"}
+];
+let completed=new Set();
+function updateProgress(){let n=completed.size;document.getElementById("progressText").textContent=`Perjalanan belajarmu: ${n} dari 6 tahap`;document.getElementById("progressPercent").textContent=Math.round(n/6*100)+"%";document.getElementById("progressFill").style.width=(n/6*100)+"%";document.querySelectorAll(".stage").forEach((el,i)=>el.classList.toggle("done",completed.has(i)));}
+let activeStage=0;
+function showStage(i){activeStage=i;document.querySelectorAll(".stage").forEach((el,j)=>el.classList.toggle("active",j===i));let s=stageCopy[i];document.getElementById("stageContent").innerHTML=`<h3>${s.title}</h3><p>${s.body}</p><div class="prompt"><b>Aktivitasmu</b><span>${s.task}</span></div><button class="btn secondary" id="stageDone" style="margin-top:13px">${s.button} ✓</button> ${i<5?`<button class="btn primary" id="nextStage" style="margin-top:13px">Tahap berikutnya →</button>`:""}`;document.getElementById("stageDone").onclick=()=>{completed.add(i);updateProgress();document.getElementById("stageDone").textContent="Tahap ditandai selesai ✓";};let next=document.getElementById("nextStage");if(next)next.onclick=()=>{showStage(i+1);document.getElementById("alur").scrollIntoView({behavior:"smooth"});};}
+document.querySelectorAll(".stage").forEach(el=>el.addEventListener("click",()=>showStage(+el.dataset.stage)));showStage(0);
+const matchData=[{q:"Batang panjang, tipis, seperti korek api.",a:"Julienne"},{q:"Kubus kecil dengan ukuran relatif seragam.",a:"Brunoise"},{q:"Irisan melintang berbentuk bulat atau oval.",a:"Rondelle"},{q:"Sayuran daun diiris tipis menyerupai pita.",a:"Chiffonade"},{q:"Kubus yang ukurannya lebih besar daripada brunoise.",a:"Macédoine"}];
+document.getElementById("matchGrid").innerHTML=matchData.map((m,i)=>`<div class="match-item"><label>${i+1}. ${m.q}</label><select data-match="${i}"><option value="">Pilih teknik…</option>${cuts.map(c=>`<option>${c.name}</option>`).join("")}</select></div>`).join("");
+document.getElementById("checkMatch").onclick=()=>{let vals=[...document.querySelectorAll("[data-match]")].map(x=>x.value);let score=vals.filter((v,i)=>v===matchData[i].a).length;let f=document.getElementById("matchFeedback");f.className="feedback show "+(score===5?"good":"bad");f.textContent=`Jawaban benar: ${score} dari 5. ${score===5?"Hebat! Kamu sudah mengenali ciri bentuknya.":"Ayo periksa lagi kata kunci pada deskripsi dan baca kembali materi."}`;if(score===5){completed.add(3);updateProgress();}};
+const quiz=[
+ {q:"1. Teknik potongan yang berbentuk batang tipis seperti korek api adalah…",o:["Brunoise","Julienne","Rondelle"],a:1,why:"Julienne menghasilkan potongan panjang dan tipis seperti batang korek api."},
+ {q:"2. Potongan kubus kecil dikenal dengan nama…",o:["Brunoise","Batonnet","Chiffonade"],a:0,why:"Brunoise adalah potongan berbentuk kubus kecil."},
+ {q:"3. Teknik yang umum digunakan untuk mengiris sayuran daun menjadi helaian tipis adalah…",o:["Macédoine","Rondelle","Chiffonade"],a:2,why:"Chiffonade menghasilkan irisan tipis seperti pita dari sayuran daun."},
+ {q:"4. Potongan melintang berbentuk bulat atau oval disebut…",o:["Rondelle","Julienne","Paysanne"],a:0,why:"Rondelle merupakan irisan melintang berbentuk bulat atau oval."},
+ {q:"5. Mengapa potongan sayuran sebaiknya dibuat relatif seragam?",o:["Agar alat terlihat baru","Membantu kematangan dan tampilan lebih merata","Agar semua sayuran berubah warna"],a:1,why:"Ukuran yang relatif seragam membantu sayuran matang lebih merata dan tampilan hidangan lebih rapi."}
+];
+let quizAnswers={};
+document.getElementById("quizArea").innerHTML=quiz.map((q,i)=>`<div class="quiz-question"><p>${q.q}</p><div class="quiz-options">${q.o.map((o,j)=>`<button data-q="${i}" data-a="${j}">${o}</button>`).join("")}</div><div class="feedback" id="why${i}"></div></div>`).join("");
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{let q=+b.dataset.q;quizAnswers[q]=+b.dataset.a;document.querySelectorAll(`[data-q="${q}"]`).forEach(x=>x.classList.toggle("chosen",x===b));}));
+document.getElementById("submitQuiz").onclick=()=>{let f=document.getElementById("quizFeedback");if(Object.keys(quizAnswers).length<quiz.length){f.className="feedback show bad";f.textContent="Lengkapi semua pertanyaan terlebih dahulu, ya.";return;}let score=quiz.filter((q,i)=>quizAnswers[i]===q.a).length;quiz.forEach((q,i)=>{let w=document.getElementById("why"+i);w.className="feedback show "+(quizAnswers[i]===q.a?"good":"bad");w.textContent=(quizAnswers[i]===q.a?"Tepat! ":"Belum tepat. ")+q.why;});f.className="feedback show "+(score>=4?"good":"bad");f.textContent=`Skor kamu ${score} dari ${quiz.length}. ${score>=4?"Bagus! Terus pertahankan pemahamanmu.":"Pelajari kembali materi dan coba pahami ciri setiap potongan."}`;if(score>=4){completed.add(4);updateProgress();}};
+document.getElementById("saveReflection").onclick=()=>{let val=document.getElementById("reflection").value.trim();let f=document.getElementById("reflectionFeedback");f.className="feedback show "+(val.length>15?"good":"bad");f.textContent=val.length>15?"Kesimpulanmu berhasil dicatat pada halaman ini. Terima kasih sudah melakukan refleksi!":"Tuliskan kesimpulan yang sedikit lebih lengkap, ya.";if(val.length>15){completed.add(5);updateProgress();}};
+</script>
+</body>
+</html>

@@ -52,9 +52,9 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.8px;line-height:1.2;marg
 .material-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .cut-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s;box-shadow:0 6px 22px #394b3e08}
 .cut-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.cut-visual{height:145px;display:grid;place-items:center;background:var(--mint);padding:10px}
+.cut-visual{height:165px;display:grid;place-items:center;background:linear-gradient(145deg,#edf5ee,#e2ede4);padding:12px}
 .cut-card:nth-child(3n+2) .cut-visual{background:#fbf0e8}.cut-card:nth-child(3n) .cut-visual{background:#f1eef7}
-.cut-visual svg{width:100%;height:125px}
+.cut-visual svg{width:100%;height:135px;overflow:visible}
 .cut-info{padding:16px}.cut-info h3{margin:0;font-size:1.05rem}.cut-info .alias{font-size:.8rem;color:var(--green);font-weight:800}
 .cut-info p{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
 .pill{display:inline-block;background:#f2f3ed;color:#69776e;border-radius:99px;padding:5px 9px;font-size:.72rem;font-weight:800}
@@ -210,13 +210,70 @@ const cuts=[
  {name:"Paysanne",alias:"Irisan tipis sederhana",desc:"Potongan tipis dengan bentuk sederhana atau geometris, mengikuti bentuk sayuran.",use:"Dapat digunakan pada sup atau olahan sayuran.",shape:"tipis geometris",color:"#a5b9d4",detail:"Paysanne merupakan potongan tipis yang bentuknya dapat berupa persegi, segitiga, atau bentuk sederhana lain."}
 ];
 function svgCut(type,color){
+ const defs=`<defs>
+  <linearGradient id="vegFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".72"/></linearGradient>
+  <linearGradient id="vegTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="${color}" stop-opacity=".12"/></linearGradient>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>`;
+ const stroke="#ffffff", dark="#52675a";
  let shapes="";
- if(type==="Julienne"||type==="Batonnet"){let n=type==="Julienne"?7:4;for(let i=0;i<n;i++)shapes+=`<rect x="${65+i*(type==="Julienne"?13:27)}" y="${type==="Julienne"?45:42}" width="${type==="Julienne"?8:17}" height="${type==="Julienne"?76:82}" rx="4" fill="${color}" transform="rotate(12 ${70+i*15} 80)"/>`;}
- else if(type==="Brunoise"||type==="Macédoine"){let s=type==="Brunoise"?17:28;for(let y=0;y<3;y++)for(let x=0;x<4;x++)shapes+=`<rect x="${95+x*(s+5)}" y="${40+y*(s+5)}" width="${s}" height="${s}" rx="4" fill="${color}" stroke="#ffffff" stroke-width="2"/>`;}
- else if(type==="Chiffonade"){for(let i=0;i<6;i++)shapes+=`<path d="M${90+i*25} 120 Q${55+i*25} 75 ${95+i*25} 35 Q${120+i*25} 75 ${90+i*25} 120Z" fill="${color}" stroke="#fff" stroke-width="2"/>`;}
- else if(type==="Rondelle"){for(let i=0;i<4;i++)shapes+=`<ellipse cx="${105+i*54}" cy="83" rx="22" ry="35" fill="${color}" stroke="#fff" stroke-width="4"/><ellipse cx="${105+i*54}" cy="83" rx="8" ry="16" fill="#fff8"/>`;}
- else {for(let i=0;i<5;i++)shapes+=`<path d="M${78+i*52} 48 L${112+i*52} 48 L${130+i*52} 105 L${95+i*52} 105Z" fill="${color}" stroke="#fff" stroke-width="3"/>`;}
- return `<svg viewBox="0 0 360 160" role="img" aria-label="Ilustrasi 2D potongan ${type}"><ellipse cx="180" cy="139" rx="120" ry="8" fill="#718078" opacity=".12"/>${shapes}</svg>`;
+ if(type==="Julienne"||type==="Batonnet"){
+  const n=type==="Julienne"?7:4, w=type==="Julienne"?9:19, h=type==="Julienne"?92:96;
+  for(let i=0;i<n;i++){
+   const x=76+i*(type==="Julienne"?31:49), y=type==="Julienne"?46+(i%2)*7:43+(i%2)*5;
+   shapes+=`<g transform="translate(${x} ${y}) rotate(13)">
+    <ellipse cx="${w/2}" cy="${h+5}" rx="${w*.8}" ry="5" fill="#405347" opacity=".13" filter="url(#softShadow)"/>
+    <path d="M0 7 L${w*.72} 0 L${w} 5 L${w*.25} 12Z" fill="url(#vegTop)" stroke="${dark}" stroke-opacity=".18"/>
+    <path d="M0 7 L${w*.25} 12 L${w*.25} ${h} L0 ${h-5}Z" fill="${color}" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M${w*.25} 12 L${w} 5 L${w} ${h-7} L${w*.25} ${h}Z" fill="url(#vegFace)" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M${w*.25+2} 17 L${w*.25+2} ${h-9}" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+   </g>`;
+  }
+ }else if(type==="Brunoise"||type==="Macédoine"){
+  const s=type==="Brunoise"?23:37, rows=type==="Brunoise"?3:2, cols=type==="Brunoise"?5:4;
+  const totalW=cols*(s+7)-7, x0=(360-totalW)/2, y0=type==="Brunoise"?43:49;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+   const x=x0+c*(s+7)+(r%2)*3,y=y0+r*(s+9);
+   shapes+=`<g transform="translate(${x} ${y})">
+    <ellipse cx="${s/2}" cy="${s+8}" rx="${s*.58}" ry="4" fill="#405347" opacity=".12"/>
+    <path d="M0 5 L${s*.25} 0 L${s} 0 L${s*.75} 6Z" fill="url(#vegTop)" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M${s*.75} 6 L${s} 0 L${s} ${s*.72} L${s*.75} ${s}Z" fill="${color}" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M0 5 L${s*.75} 6 L${s*.75} ${s} L0 ${s*.9}Z" fill="url(#vegFace)" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M5 9 L${s*.62} 10" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+   </g>`;
+  }
+ }else if(type==="Chiffonade"){
+  for(let i=0;i<6;i++){
+   const x=58+i*43;
+   shapes+=`<g transform="translate(${x} 0)">
+    <path d="M4 131 C-3 102 9 74 20 40 C27 19 44 22 39 48 C34 75 24 103 17 132Z" fill="${color}" stroke="${dark}" stroke-opacity=".22" stroke-width="1.5"/>
+    <path d="M12 126 C10 93 27 60 31 39" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"/>
+   </g>`;
+  }
+  shapes+=`<path d="M72 137 Q180 153 288 137" fill="none" stroke="${dark}" stroke-opacity=".15" stroke-width="2"/>`;
+ }else if(type==="Rondelle"){
+  for(let i=0;i<4;i++){
+   const x=76+i*70, y=87-(i%2)*5;
+   shapes+=`<g transform="translate(${x} ${y})">
+    <ellipse cx="0" cy="8" rx="26" ry="35" fill="#405347" opacity=".12"/>
+    <ellipse cx="0" cy="0" rx="25" ry="34" fill="${color}" stroke="${dark}" stroke-opacity=".25" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="18" ry="26" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="5" ry="8" fill="#fff" opacity=".45"/>
+    <path d="M-12 -20 Q-3 -29 8 -24" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+   </g>`;
+  }
+ }else{
+  for(let i=0;i<5;i++){
+   const x=46+i*57, y=48+(i%2)*25;
+   shapes+=`<g transform="translate(${x} ${y})">
+    <path d="M0 12 L27 0 L54 12 L27 24Z" fill="url(#vegTop)" stroke="${dark}" stroke-opacity=".22"/>
+    <path d="M0 12 L27 24 L27 59 L0 47Z" fill="${color}" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M27 24 L54 12 L54 47 L27 59Z" fill="url(#vegFace)" stroke="${dark}" stroke-opacity=".2"/>
+    <path d="M8 15 L26 23" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+   </g>`;
+  }
+ }
+ return `<svg viewBox="0 0 360 170" role="img" aria-label="Visualisasi bentuk ${type}, ilustrasi tiga dimensi"><title>${type} — visualisasi bentuk potongan</title>${defs}<ellipse cx="180" cy="151" rx="130" ry="8" fill="#718078" opacity=".12"/>${shapes}<text x="180" y="165" text-anchor="middle" fill="#66786d" font-size="9" font-weight="700" letter-spacing="1">BENTUK ILUSTRATIF • BUKAN SKALA UKUR</text></svg>`;
 }
 const materialGrid=document.getElementById("materialGrid");
 materialGrid.innerHTML=cuts.map((c,i)=>`<article class="cut-card"><div class="cut-visual">${svgCut(c.name,c.color)}</div><div class="cut-info"><span class="alias">${c.alias}</span><h3>${c.name}</h3><p>${c.desc}</p><span class="pill">${c.shape}</span><br><button class="detail-btn" data-detail="${i}">Pelajari lebih lanjut →</button></div></article>`).join("");
